@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRP</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#09090c" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      background-color: #09090c;
+      color: #f5f5f5;
+      padding-bottom: 90px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #18161e 0%, #0d0d11 100%);
+      padding: 14px 16px;
+      border-bottom: 1.5px solid #4a3a18;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 22px rgba(0, 0, 0, 0.6);
+    }
+
+    .brand {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #fff1b8 0%, #e6c665 45%, #c49725 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .edit-icon {
+      font-size: 12px;
+      color: #d4af37;
+      background: #231e12;
+      border: 1px solid #52411a;
+      border-radius: 6px;
+      padding: 2px 5px;
+      flex-shrink: 0;
+    }
+
+    .brand p {
+      font-size: 11px;
+      color: #a89f8d;
+      letter-spacing: 0.6px;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .top-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-pdf {
+      background: #231f14;
+      color: #e6c665;
+      border-color: #5c4b21;
+    }
+
+    .btn-reset {
+      background: #3d1414;
+      color: #ffb3b3;
+      border-color: #6b2424;
+    }
+
+    .controls {
+      padding: 12px 14px 6px;
+    }
+
+    .top-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    #searchInput {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #2b2b36;
+      background: #14141b;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    #searchInput:focus {
+      border-color: #d4af37;
+    }
+
+    #countBadge {
+      font-size: 12px;
+      background: #1a1813;
+      color: #d4af37;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #3d3116;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      background: #16161e;
+      color: #c8c8c8;
+      border: 1px solid #2a2a35;
+      padding: 7px 15px;
+      border-radius: 20px;
+      font-size: 13px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #e6c665, #b89228);
+      color: #09090c;
+      font-weight: 700;
+      border-color: #e6c665;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 12px 14px;
+    }
+
+    .card {
+      background: #131319;
+      border: 1px solid #292418;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      background: #070709;
+      cursor: pointer;
+      border-bottom: 1px solid #242016;
+    }
+
+    .card-info {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-code {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f2d36b;
+      letter-spacing: 0.3px;
+    }
+
+    .card-cat {
+      font-size: 10px;
+      color: #d0d0d0;
+      background: #20202a;
+      padding: 3px 8px;
+      border-radius: 8px;
+      border: 1px solid #2e2e3b;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: #777;
+      padding: 60px 20px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #e6c665, #b89228);
+      color: #09090c;
+      border: none;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      font-size: 30px;
+      font-weight: bold;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+      cursor: pointer;
+      z-index: 20;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #15151d;
+      border: 1px solid #3d3116;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 390px;
+      padding: 20px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-box h2 {
+      font-size: 17px;
+      color: #e6c665;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      color: #bbb;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #30303d;
+      background: #0e0e14;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1c1a13;
+      border: 1px solid #453719;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: #f0cf65;
+    }
+
+    .checkbox-row input {
+      width: auto;
+      accent-color: #d4af37;
+    }
+
+    .fit-info {
+      background: #101016;
+      border: 1px solid #2b2b38;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #d9d9d9;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .fit-info b {
+      color: #f2d36b;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 11px;
+      border-radius: 10px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-save {
+      background: linear-gradient(135deg, #e6c665, #b89228);
+      color: #09090c;
+    }
+
+    .btn-cancel {
+      background: #252530;
+      color: #eee;
+    }
+
+    .viewer-box {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+    }
+
+    .viewer-box img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1.5px solid #4a3d1c;
+      background: #000;
+    }
+
+    .viewer-details {
+      margin-top: 12px;
+      background: #14141c;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #2b2416;
+    }
+
+    .viewer-details h3 {
+      color: #f2d36b;
+      font-size: 18px;
+      margin-bottom: 3px;
+    }
+
+    .viewer-details p {
+      color: #bbb;
+      font-size: 13px;
+    }
+
+    .viewer-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-delete {
+      background: #7a1c1c;
+      color: #fff;
+    }
+
+    /* Dynamic Print Variables */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      header {
+        background: #ffffff !important;
+        border-bottom: 2px solid #b89228 !important;
+        box-shadow: none !important;
+        position: static !important;
+        padding: 6px 8px !important;
+        margin-bottom: 6px !important;
+      }
+
+      .brand h1 {
+        background: none !important;
+        -webkit-text-fill-color: #111111 !important;
+        color: #111111 !important;
+        font-size: 15px !important;
+      }
+
+      .brand p {
+        color: #555555 !important;
+        font-size: 10px !important;
+      }
+
+      .edit-icon, .header-actions, .controls, .fab, .modal {
+        display: none !important;
+      }
+
+      .grid {
+        grid-template-columns: repeat(var(--print-cols, 3), 1fr) !important;
+        gap: var(--print-gap, 8px) !important;
+        padding: 2px 4px !important;
+      }
+
+      .card {
+        background: #ffffff !important;
+        border: 1px solid #d4af37 !important;
+        border-radius: 6px !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .card img {
+        height: var(--print-img-h, 140px) !important;
+        object-fit: cover !important;
+        border-bottom: 1px solid #e0c97a !important;
+      }
+
+      .card-info {
+        padding: 4px 6px !important;
+      }
+
+      .card-code {
+        color: #111111 !important;
+        font-size: var(--print-font, 11px) !important;
+      }
+
+      .card-cat {
+        background: #f5f0e1 !important;
+        color: #4a3d1c !important;
+        border: none !important;
+        font-size: 8px !important;
+        padding: 2px 5px !important;
+      }
+    }
+  </style>
+  <style id="dynamicPageStyle"></style>
+</head>
+<body>
+
+  <header>
+    <div class="brand" id="openBrandBtn" title="Naam badalne ke liye tap karein">
+      <div class="brand-title-row">
+        <h1 id="brandTitle">TRP</h1>
+        <span class="edit-icon">✎</span>
+      </div>
+      <p id="brandSubtitle">Exclusive CNC Designs</p>
+    </div>
+    <div class="header-actions">
+      <button class="top-btn btn-pdf" id="openPrintBtn">PDF / Print</button>
+      <button class="top-btn btn-reset" id="resetAllBtn">Reset</button>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="top-bar">
+      <input type="text" id="searchInput" placeholder="Search Design Number..." />
+      <span id="countBadge">0 Items</span>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-cat="All">All</button>
+      <button class="filter-btn" data-cat="Ball">Ball</button>
+      <button class="filter-btn" data-cat="Oval">Oval</button>
+      <button class="filter-btn" data-cat="Pipe">Pipe</button>
+      <button class="filter-btn" data-cat="Capsule">Capsule</button>
+      <button class="filter-btn" data-cat="Other">Other</button>
+    </div>
+  </div>
+
+  <div class="grid" id="catalogueGrid"></div>
+
+  <button class="fab" id="openAddBtn" title="Add New Design">+</button>
+
+  <!-- Print Settings Modal -->
+  <div class="modal" id="printModal">
+    <div class="modal-box">
+      <h2>Print / PDF Paper Setup</h2>
+
+      <div class="form-group">
+        <label>Paper Size Select Karein</label>
+        <select id="paperSizeSelect">
+          <option value="210x297">A4 (210 × 297 mm)</option>
+          <option value="297x420">A3 (297 × 420 mm)</option>
+          <option value="148x210">A5 (148 × 210 mm)</option>
+          <option value="216x279">Letter (216 × 279 mm)</option>
+          <option value="custom">Custom Size (mm mein)</option>
+        </select>
+      </div>
+
+      <div class="two-col" id="customSizeRow" style="display: none;">
+        <div class="form-group">
+          <label>Width (mm)</label>
+          <input type="number" id="customW" value="210" min="50" max="1000" />
+        </div>
+        <div class="form-group">
+          <label>Height (mm)</label>
+          <input type="number" id="customH" value="297" min="50" max="1000" />
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="form-group">
+          <label>Orientation</label>
+          <select id="orientationSelect">
+            <option value="portrait">Portrait (Khada)</option>
+            <option value="landscape">Landscape (Aada)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>1 Line Mein Designs</label>
+          <select id="colsSelect">
+            <option value="auto">Auto Fit</option>
+            <option value="2">2 Designs</option>
+            <option value="3">3 Designs</option>
+            <option value="4">4 Designs</option>
+            <option value="5">5 Designs</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="fitOnePage" checked />
+        <span>Sabhi designs <b>1 hi page</b> par fit karein</span>
+      </label>
+
+      <div class="fit-info" id="fitInfoBox">
+        Calculation load ho raha hai...
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-cancel" id="closePrintBtn">Cancel</button>
+        <button class="btn btn-save" id="doPrintBtn">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Brand Name Modal -->
+  <div class="modal" id="brandModal">
+    <div class="modal-box">
+      <h2>Catalogue Ka Naam Badlein</h2>
+      <div class="form-group">
+        <label>Main Title (Jaise: TRP)</label>
+        <input type="text" id="titleInput" placeholder="Catalogue Title..." />
+      </div>
+      <div class="form-group">
+        <label>Chhoti Line / Subtitle</label>
+        <input type="text" id="subtitleInput" placeholder="Jaise: Exclusive CNC Designs" />
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-cancel" id="closeBrandBtn">Cancel</button>
+        <button class="btn btn-save" id="saveBrandBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Design Modal -->
+  <div class="modal" id="addModal">
+    <div class="modal-box">
+      <h2>Naya Design Add Karein</h2>
+      <div class="form-group">
+        <label>Design Photo</label>
+        <input type="file" id="imgInput" accept="image/*" required />
+      </div>
+      <div class="form-group">
+        <label>Design Number</label>
+        <input type="text" id="codeInput" placeholder="Jaise: Trp 1" required />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <input type="text" id="catInput" list="catList" placeholder="Ball, Oval, Pipe ya apna naam..." required />
+        <datalist id="catList">
+          <option value="Ball">
+          <option value="Oval">
+          <option value="Pipe">
+          <option value="Capsule">
+          <option value="Other">
+        </datalist>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-cancel" id="closeAddBtn">Cancel</button>
+        <button class="btn btn-save" id="saveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Screen Image Viewer -->
+  <div class="modal" id="viewModal">
+    <div class="viewer-box">
+      <img id="viewImg" src="" alt="Design" />
+      <div class="viewer-details">
+        <h3 id="viewCode"></h3>
+        <p id="viewCat"></p>
+      </div>
+      <div class="viewer-actions">
+        <button class="btn btn-delete" id="deleteBtn">Delete</button>
+        <button class="btn btn-save" id="closeViewBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const brandTitleEl = document.getElementById('brandTitle');
+    const brandSubtitleEl = document.getElementById('brandSubtitle');
+    const brandModal = document.getElementById('brandModal');
+
+    function loadBrand() {
+      const savedTitle = localStorage.getItem('catalogueTitle') || 'TRP';
+      const savedSub = localStorage.getItem('catalogueSubtitle') || 'Exclusive CNC Designs';
+      brandTitleEl.textContent = savedTitle;
+      brandSubtitleEl.textContent = savedSub;
+      document.title = savedTitle;
+    }
+    loadBrand();
+
+    document.getElementById('openBrandBtn').onclick = () => {
+      document.getElementById('titleInput').value = brandTitleEl.textContent;
+      document.getElementById('subtitleInput').value = brandSubtitleEl.textContent;
+      brandModal.classList.add('show');
+    };
+    document.getElementById('closeBrandBtn').onclick = () => brandModal.classList.remove('show');
+    document.getElementById('saveBrandBtn').onclick = () => {
+      const newTitle = document.getElementById('titleInput').value.trim() || 'TRP';
+      const newSub = document.getElementById('subtitleInput').value.trim() || 'Exclusive CNC Designs';
+      localStorage.setItem('catalogueTitle', newTitle);
+      localStorage.setItem('catalogueSubtitle', newSub);
+      loadBrand();
+      brandModal.classList.remove('show');
+    };
+
+    let db;
+    let allDesigns = [];
+    let currentCategory = 'All';
+    let activeDesignId = null;
+
+    const request = indexedDB.open('BeadCatalogueDB', 1);
+
+    request.onupgradeneeded = (e) => {
+      db = e.target.result;
+      if (!db.objectStoreNames.contains('designs')) {
+        db.createObjectStore('designs', { keyPath: 'id', autoIncrement: true });
+      }
+    };
+
+    request.onsuccess = (e) => {
+      db = e.target.result;
+      loadDesigns();
+    };
+
+    function getFilteredDesigns() {
+      const searchText = document.getElementById('searchInput').value.toLowerCase();
+      return allDesigns.filter((item) => {
+        const matchCat = currentCategory === 'All' || item.category.toLowerCase() === currentCategory.toLowerCase();
+        const matchSearch = item.code.toLowerCase().includes(searchText);
+        return matchCat && matchSearch;
+      });
+    }
+
+    function loadDesigns() {
+      const tx = db.transaction('designs', 'readonly');
+      const store = tx.objectStore('designs');
+      const getAll = store.getAll();
+      getAll.onsuccess = () => {
+        allDesigns = getAll.result.reverse();
+        renderGrid();
+      };
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('catalogueGrid');
+      const filtered = getFilteredDesigns();
+
+      document.getElementById('countBadge').textContent = `${filtered.length} Items`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-msg">Abhi koi design nahi hai.<br>Neeche <b>+</b> button dabakar add karein.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <div class="card">
+            <img src="${item.image}" alt="${item.code}" onclick="openViewer(${item.id})" />
+            <div class="card-info">
+              <div class="card-code">#${item.code}</div>
+              <div class="card-cat">${item.category}</div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    /* Print Paper Setup Logic */
+    const printModal = document.getElementById('printModal');
+    const paperSizeSelect = document.getElementById('paperSizeSelect');
+    const customSizeRow = document.getElementById('customSizeRow');
+    const customW = document.getElementById('customW');
+    const customH = document.getElementById('customH');
+    const orientationSelect = document.getElementById('orientationSelect');
+    const colsSelect = document.getElementById('colsSelect');
+    const fitOnePage = document.getElementById('fitOnePage');
+    const fitInfoBox = document.getElementById('fitInfoBox');
+    const dynamicPageStyle = document.getElementById('dynamicPageStyle');
+
+    function getPaperDims() {
+      let w = 210, h = 297;
+      if (paperSizeSelect.value === 'custom') {
+        w = Math.max(50, Number(customW.value) || 210);
+        h = Math.max(50, Number(customH.value) || 297);
+      } else {
+        const parts = paperSizeSelect.value.split('x');
+        w = Number(parts[0]);
+        h = Number(parts[1]);
+      }
+      if (orientationSelect.value === 'landscape' && h > w) {
+        [w, h] = [h, w];
+      } else if (orientationSelect.value === 'portrait' && w > h) {
+        [w, h] = [h, w];
+      }
+      return { w, h };
+    }
+
+    function calculatePrintLayout() {
+      const count = getFilteredDesigns().length;
+      const { w, h } = getPaperDims();
+      const marginMm = 10;
+      const usableW = Math.max(40, w - marginMm * 2);
+      const usableH = Math.max(40, h - marginMm * 2 - 16); // header space
+
+      let cols = 3;
+      if (colsSelect.value === 'auto') {
+        if (fitOnePage.checked && count > 0) {
+          cols = Math.max(2, Math.min(6, Math.ceil(Math.sqrt((count * usableW) / usableH))));
+        } else {
+          cols = Math.max(2, Math.min(5, Math.floor(usableW / 58)));
+        }
+      } else {
+        cols = Number(colsSelect.value);
+      }
+
+      const rows = count > 0 ? Math.ceil(count / cols) : 1;
+      const pxPerMm = 3.78;
+      let imgHeightPx = 140;
+      let gapPx = 8;
+
+      if (fitOnePage.checked && count > 0) {
+        const totalAvailH = usableH * pxPerMm;
+        const perCardH = (totalAvailH - (rows - 1) * gapPx) / rows;
+        imgHeightPx = Math.max(55, Math.floor(perCardH - 28));
+      } else {
+        const colW = (usableW / cols) * pxPerMm;
+        imgHeightPx = Math.max(90, Math.min(180, Math.floor(colW * 0.78)));
+      }
+
+      const rowsPerPage = Math.max(1, Math.floor((usableH * pxPerMm) / (imgHeightPx + 34)));
+      const fitPerPage = rowsPerPage * cols;
+      const totalPages = count > 0 ? (fitOnePage.checked ? 1 : Math.ceil(count / fitPerPage)) : 0;
+
+      fitInfoBox.innerHTML = `
+        Paper: <b>${w} × ${h} mm</b> (${orientationSelect.value})<br>
+        Designs select hue: <b>${count}</b> • Grid: <b>${cols} × ${rows}</b><br>
+        Ek page par lagbhag <b>${fitOnePage.checked ? count : fitPerPage} designs</b> fit honge (Total pages: <b>${totalPages}</b>)
+      `;
+
+      return { w, h, cols, imgHeightPx, gapPx };
+    }
+
+    paperSizeSelect.onchange = () => {
+      customSizeRow.style.display = paperSizeSelect.value === 'custom' ? 'grid' : 'none';
+      calculatePrintLayout();
+    };
+    [customW, customH, orientationSelect, colsSelect, fitOnePage].forEach((el) => {
+      el.addEventListener('input', calculatePrintLayout);
+      el.addEventListener('change', calculatePrintLayout);
+    });
+
+    document.getElementById('openPrintBtn').onclick = () => {
+      if (getFilteredDesigns().length === 0) {
+        alert('Print karne ke liye pehle design add karein.');
+        return;
+      }
+      calculatePrintLayout();
+      printModal.classList.add('show');
+    };
+
+    document.getElementById('closePrintBtn').onclick = () => printModal.classList.remove('show');
+
+    document.getElementById('doPrintBtn').onclick = () => {
+      const { w, h, cols, imgHeightPx, gapPx } = calculatePrintLayout();
+      dynamicPageStyle.textContent = `
+        @page { size: ${w}mm ${h}mm; margin: 10mm; }
+      `;
+      document.documentElement.style.setProperty('--print-cols', cols);
+      document.documentElement.style.setProperty('--print-img-h', `${imgHeightPx}px`);
+      document.documentElement.style.setProperty('--print-gap', `${gapPx}px`);
+      document.documentElement.style.setProperty('--print-font', imgHeightPx < 90 ? '9px' : '11px');
+
+      printModal.classList.remove('show');
+      setTimeout(() => window.print(), 150);
+    };
+
+    /* Add / View / Delete / Reset */
+    const addModal = document.getElementById('addModal');
+    document.getElementById('openAddBtn').onclick = () => addModal.classList.add('show');
+    document.getElementById('closeAddBtn').onclick = () => addModal.classList.remove('show');
+
+    document.getElementById('saveBtn').onclick = () => {
+      const fileInput = document.getElementById('imgInput');
+      const code = document.getElementById('codeInput').value.trim();
+      const category = document.getElementById('catInput').value.trim() || 'Other';
+
+      if (!fileInput.files[0] || !code) {
+        alert('Photo aur Design Number dono zaroori hain.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const newItem = {
+          image: e.target.result,
+          code,
+          category,
+          createdAt: Date.now()
+        };
+
+        const tx = db.transaction('designs', 'readwrite');
+        tx.objectStore('designs').add(newItem);
+        tx.oncomplete = () => {
+          fileInput.value = '';
+          document.getElementById('codeInput').value = '';
+          document.getElementById('catInput').value = '';
+          addModal.classList.remove('show');
+          loadDesigns();
+        };
+      };
+      reader.readAsDataURL(fileInput.files[0]);
+    };
+
+    const viewModal = document.getElementById('viewModal');
+    window.openViewer = (id) => {
+      const item = allDesigns.find((d) => d.id === id);
+      if (!item) return;
+      activeDesignId = id;
+      document.getElementById('viewImg').src = item.image;
+      document.getElementById('viewCode').textContent = `Design #${item.code}`;
+      document.getElementById('viewCat').textContent = item.category;
+      viewModal.classList.add('show');
+    };
+
+    document.getElementById('closeViewBtn').onclick = () => {
+      viewModal.classList.remove('show');
+      activeDesignId = null;
+    };
+
+    document.getElementById('deleteBtn').onclick = () => {
+      if (activeDesignId === null) return;
+      if (confirm('Kya aap is design ko delete karna chahte hain?')) {
+        const tx = db.transaction('designs', 'readwrite');
+        tx.objectStore('designs').delete(activeDesignId);
+        tx.oncomplete = () => {
+          viewModal.classList.remove('show');
+          activeDesignId = null;
+          loadDesigns();
+        };
+      }
+    };
+
+    document.getElementById('resetAllBtn').onclick = () => {
+      if (allDesigns.length === 0) {
+        alert('Catalogue pehle se hi khali hai.');
+        return;
+      }
+      if (confirm('Kya aap poora catalogue RESET (saare designs delete) karna chahte hain?')) {
+        const tx = db.transaction('designs', 'readwrite');
+        tx.objectStore('designs').clear();
+        tx.oncomplete = () => {
+          document.getElementById('searchInput').value = '';
+          currentCategory = 'All';
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.classList.toggle('active', b.dataset.cat === 'All');
+          });
+          loadDesigns();
+        };
+      }
+    };
+
+    document.getElementById('searchInput').oninput = renderGrid;
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.dataset.cat;
+        renderGrid();
+      };
+    });
+  </script>
+</body>
+</html>
